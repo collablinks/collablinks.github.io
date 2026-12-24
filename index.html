@@ -1,213 +1,236 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="after">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Start here. | My trading partners</title>
-<meta name="description" content="My trading partners, all in one place: Black Crown Markets, the Rolex competition and FestX.">
-<meta name="theme-color" content="#1A0B3D">
+<meta name="description" content="My trading partners, all in one place: Black Crown Markets and FestX.">
+<meta name="theme-color" content="#0a1a5c">
 
 <!-- Link preview for WhatsApp, Instagram, X etc. -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Start here.">
-<meta property="og:description" content="My trading partners, all in one place: Black Crown Markets, the Rolex competition and FestX.">
+<meta property="og:description" content="My trading partners, all in one place: Black Crown Markets and FestX.">
 <meta property="og:url" content="https://collablinks.github.io/">
-<meta property="og:image" content="https://collablinks.github.io/assets/share-preview.jpg">
+<meta property="og:image" content="https://collablinks.github.io/assets/share-preview.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-
+<script src="links.js"></script>
+<script>
+  // Is the Rolex competition still open? Decided before anything is drawn. The date comes from links.js (South African time).
+  (function () {
+    var end = Date.UTC(2027, 0, 31, 22), m = /^\s*(\d{4})-(\d{1,2})-(\d{1,2})[ T]+(\d{1,2}):(\d{2})/.exec(window.ROLEX_CLOSES || "");
+    if (m) end = Date.UTC(+m[1], m[2] - 1, +m[3], m[4] - 2, +m[5] + 1);
+    if (/[?&]preview=after\b/.test(location.search)) end = 0;
+    window.ROLEX_CLOSES_AT = end;
+    if (Date.now() < end) document.documentElement.className = "now";
+  })();
+</script>
 <style>
+  /* Every size is written in "u": one unit is one pixel of the phone design (390 wide) or the PC design (1440 wide). */
+  @font-face { font-family: Inter; src: url(assets/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+  :root { --u: calc(min(100vw, 440px) / 390); --d: calc(var(--u) * 523); }
+  @media (min-width: 500px) { :root { --u: max(1.1px, min(100vw / 430, 100vh / 850)); } }
+  @media (min-width: 1000px) and (min-aspect-ratio: 11/10) { :root { --u: min(100vw / 1440, max(100vh / 900, .82px), 1.7px); --d: calc(var(--u) * 1013); } }
+  html.after { --d: calc(var(--u) * 474); }
   *, *::before, *::after { box-sizing: border-box; }
-  html, body { margin: 0; background: #160A2E; }
-  body {
-    color: #FFFFFF;
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-    letter-spacing: -0.01em;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
-  a:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 4px; }
+  html { background: #0a1a5c; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; color: #f5f5f7; font-family: -apple-system, "SF Pro Display", Inter, "Segoe UI", sans-serif; letter-spacing: -.015em; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: #fff; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: calc(var(--u) * 44); }
+  h1, p { margin: 0; }
+  .wall { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; background: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)), url(assets/wallpaper.jpg) center / cover; }
+  .wall canvas { display: block; width: 100%; height: 100%; opacity: 0; }
+  .page { position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  @supports (height: 100svh) { .page { min-height: 100svh; } }
+  .stage { position: relative; flex-shrink: 0; width: calc(var(--u) * 390); height: calc(var(--u) * 736); }
 
-  /* ---------- Background scene ---------- */
-  .page {
-    position: relative;
-    overflow: hidden;
-    min-height: 100vh;
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: max(40px, env(safe-area-inset-top)) 20px max(40px, env(safe-area-inset-bottom));
-    background: linear-gradient(180deg, #1A0B3D 0%, #2A0F4F 50%, #160A2E 100%);
-  }
-  .glow { position: absolute; border-radius: 50%; pointer-events: none; animation: drift 18s ease-in-out infinite; }
-  .glow-pink   { top: -140px; right: -160px; width: 460px; height: 460px; background: radial-gradient(circle, rgba(255,79,160,0.6) 0%, rgba(255,79,160,0) 70%); animation-duration: 16s; }
-  .glow-orange { bottom: 60px; left: -180px; width: 460px; height: 460px; background: radial-gradient(circle, rgba(255,140,66,0.45) 0%, rgba(255,140,66,0) 70%); animation-duration: 21s; animation-direction: reverse; }
-  .glow-blue   { top: 30%; left: 50%; width: 420px; height: 420px; margin-left: -210px; background: radial-gradient(circle, rgba(63,200,255,0.24) 0%, rgba(63,200,255,0) 70%); animation-duration: 26s; }
-  .horizon {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 55vh; pointer-events: none;
-    background: radial-gradient(ellipse 70% 60% at 50% 100%, rgba(255,128,92,0.42) 0%, rgba(214,64,128,0.22) 45%, rgba(214,64,128,0) 75%);
-  }
-  .palm { position: absolute; bottom: 0; width: auto; pointer-events: none; user-select: none; }
-  .palm-far-l  { left: 0;  height: min(58vh, 560px); opacity: 0.85; transform: translateX(-28%); }
-  .palm-far-r  { right: 0; height: min(52vh, 500px); opacity: 0.9;  transform: translateX(26%); }
-  .palm-near-l { left: 0;  height: min(92vh, 860px); transform: translateX(-46%); }
-  .palm-near-r { right: 0; height: min(100vh, 940px); transform: translateX(42%); }
+  /* ---------- pieces ---------- */
+  .glass { background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.26); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 18px 40px rgba(0,0,0,.3); }
+  .edge { position: absolute; inset: -1px; padding: 2px; border-radius: inherit; overflow: hidden; pointer-events: none; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+  .edge i { position: absolute; left: 50%; top: 50%; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); background: conic-gradient(rgba(255,255,255,0) 0deg, rgba(255,255,255,0) 250deg, #ffe3a0 320deg, #fff 345deg, rgba(255,255,255,0) 360deg); animation: sweep 5s linear infinite; }
+  .btn { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #fff; color: #0b1c66; font-weight: 700; white-space: nowrap; }
+  .btn::before { content: ""; position: absolute; left: 0; top: 0; width: 34%; height: 100%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(120,160,255,.55), rgba(255,255,255,0)); transform: translateX(-130%) skewX(-20deg); animation: shine 5s 3s ease-in-out infinite; }
+  .btn > span { position: relative; }
 
-  /* ---------- Content ---------- */
-  main { position: relative; width: 100%; max-width: 440px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
-  .intro { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-  h1 {
-    margin: 0; text-align: center;
-    font-size: clamp(38px, 11vw, 52px); font-weight: 800; line-height: 1.05; letter-spacing: -0.035em;
-    background: linear-gradient(180deg, #FFFFFF 0%, rgba(255,255,255,0.72) 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 4px 18px rgba(255,79,160,0.5));
-  }
-  .intro p { margin: 0; text-align: center; font-size: 15px; color: rgba(255,255,255,0.8); }
+  /* ---------- phone ---------- */
+  h1 { position: absolute; left: calc(var(--u) * 24); top: calc(var(--u) * 26); font-size: calc(var(--u) * 46); font-weight: 700; line-height: 1.05; letter-spacing: -.04em; white-space: nowrap; animation: rise 1s .2s var(--ease) both; }
+  .intro { position: absolute; left: calc(var(--u) * 24); top: calc(var(--u) * 78); font-size: calc(var(--u) * 16); font-weight: 500; line-height: 1.4; white-space: nowrap; animation: rise 1s .3s var(--ease) both; }
+  :root { --ease: cubic-bezier(.16,1,.3,1); --spring: cubic-bezier(.2,1.25,.35,1); }
 
-  /* Glass cards */
-  .glass {
-    position: relative; border-radius: 24px;
-    background: linear-gradient(135deg, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.07) 45%, rgba(255,255,255,0.05) 60%, rgba(255,255,255,0.14) 100%);
-    -webkit-backdrop-filter: blur(26px) saturate(180%); backdrop-filter: blur(26px) saturate(180%);
-    border: 1px solid rgba(255,255,255,0.32);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), inset 0 -1px 0 rgba(255,255,255,0.12), 0 14px 34px rgba(0,0,0,0.3);
-    transition: transform 0.2s ease;
-  }
-  a.glass:hover { transform: translateY(-2px); }
-  a.glass:active { transform: scale(0.98); }
-  a.glass:focus-visible { border-radius: 24px; }
+  .prize { position: absolute; left: calc(var(--u) * 20); top: calc(var(--u) * 128); width: calc(var(--u) * 350); height: calc(var(--u) * 376); border-radius: calc(var(--u) * 44); }
+  .prize .card { position: absolute; inset: 0; border-radius: calc(var(--u) * 44); animation: rise 1.2s .4s var(--ease) both; }
+  .card > span:not(.edge) { position: absolute; }
+  .card .win { left: calc(var(--u) * 21); top: calc(var(--u) * 21); width: calc(var(--u) * 130); padding-bottom: calc(var(--u) * 4); font-size: calc(var(--u) * 39); font-weight: 700; line-height: 1; letter-spacing: -.04em; background: linear-gradient(100deg, #fff 0%, #fff 40%, #ffd774 50%, #fff 60%, #fff 100%) 0 0 / 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 4.5s linear infinite; }
+  .card .worth { left: calc(var(--u) * 21); top: calc(var(--u) * 113); font-size: calc(var(--u) * 15); line-height: 1.3; }
+  .card .money { left: calc(var(--u) * 21); top: calc(var(--u) * 132); font-size: calc(var(--u) * 27); font-weight: 800; line-height: 1.15; letter-spacing: -.04em; color: #ffdb80; }
+  .card .free { left: calc(var(--u) * 21); top: calc(var(--u) * 177); width: calc(var(--u) * 132); font-size: calc(var(--u) * 14); line-height: 1.35; }
+  .card .lead { left: calc(var(--u) * 21); top: calc(var(--u) * 246); width: calc(var(--u) * 130); font-size: calc(var(--u) * 14); font-weight: 600; line-height: 1.3; color: #ffdb80; }
+  .card .count { left: calc(var(--u) * 15); bottom: calc(var(--u) * 15); display: flex; gap: calc(var(--u) * 5); }
+  .count > span { display: flex; flex-direction: column; align-items: center; justify-content: center; width: calc(var(--u) * 46); height: calc(var(--u) * 56); overflow: hidden; border-radius: calc(var(--u) * 15); background: rgba(4,10,60,.5); border: 1px solid rgba(255,255,255,.22); }
+  .count b { font-size: calc(var(--u) * 22); font-weight: 700; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .count small { margin-top: calc(var(--u) * 3); font-size: calc(var(--u) * 11); line-height: 1; letter-spacing: 0; color: #dbe4ff; }
+  .card .go { position: absolute; right: calc(var(--u) * 15); bottom: calc(var(--u) * 15); width: calc(var(--u) * 112); height: calc(var(--u) * 56); border-radius: calc(var(--u) * 28); font-size: calc(var(--u) * 17); animation: pulse 2.6s 3s ease-in-out infinite; }
 
-  /* Glass app icons */
-  .float { display: inline-flex; animation: floaty 4.5s ease-in-out infinite; }
-  .icon {
-    position: relative; overflow: hidden; width: 60px; height: 60px; flex-shrink: 0; border-radius: 16px;
-    border: 1px solid rgba(255,255,255,0.55);
-    background: linear-gradient(150deg, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.16) 100%);
-    box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.85), inset 0 -2px 6px rgba(255,255,255,0.18), 0 6px 14px rgba(0,0,0,0.28);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .icon img { position: relative; }
-  .icon .cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .icon-purple .fill { position: absolute; inset: 0; background: linear-gradient(160deg, #9F7AEA 0%, #7C3AED 48%, #4C1D95 100%); }
-  .icon-gold .fill { position: absolute; left: 10%; top: 12%; width: 80%; height: 80%; border-radius: 50%; background: radial-gradient(circle, rgba(245,196,81,0.55) 0%, rgba(245,196,81,0) 72%); }
-  .gloss {
-    position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-    background: linear-gradient(155deg, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0.08) 34%, rgba(255,255,255,0) 52%, rgba(255,255,255,0) 78%, rgba(255,255,255,0.10) 100%);
-    box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.85), inset 0 -2px 6px rgba(255,255,255,0.2);
-  }
-  .shine {
-    position: absolute; left: 3px; right: 3px; top: 2px; height: 40%; pointer-events: none;
-    border-radius: 13px 13px 50% 50% / 13px 13px 28% 28%;
-    background: linear-gradient(180deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 100%);
+  .watch { position: absolute; left: calc(var(--u) * 101); top: calc(var(--u) * -103); width: calc(var(--u) * 310); height: calc(var(--u) * 440); pointer-events: none; }
+  .watch canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .watch .shade { position: absolute; left: calc(var(--u) * 80); top: calc(var(--u) * 110); width: calc(var(--u) * 150); height: calc(var(--u) * 232); border-radius: calc(var(--u) * 75); background: rgba(0,4,46,.6); filter: blur(calc(var(--u) * 19)); }
+  .watch img { position: absolute; left: calc(var(--u) * 69); top: calc(var(--u) * 79); width: calc(var(--u) * 186); height: auto; clip-path: inset(0 0 7.6% 0); opacity: 0; }
+  .hit { position: absolute; left: calc(var(--u) * 168); top: calc(var(--u) * -8); width: calc(var(--u) * 185); height: calc(var(--u) * 250); border-radius: calc(var(--u) * 75); }
+
+  .partner { position: absolute; top: calc(var(--u) * 530); width: calc(var(--u) * 167); display: flex; flex-direction: column; align-items: center; text-align: center; transition: scale .18s; animation: pop .9s .7s var(--spring) both; }
+  .partner:active { scale: .95; }
+  .partner.crown { left: calc(var(--u) * 20); }
+  .partner.festx { left: calc(var(--u) * 203); animation-delay: .85s; }
+  .partner .edge { display: none; }
+  .art { position: relative; flex-shrink: 0; width: calc(var(--u) * 138); height: calc(var(--u) * 138); }
+  .art::before { content: ""; position: absolute; left: 10%; top: 18%; width: 80%; height: 82%; border-radius: calc(var(--u) * 37); background: rgba(2,6,50,.6); filter: blur(calc(var(--u) * 15)); }
+  .art img, .art canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .words { display: flex; flex-direction: column; align-items: center; }
+  .name { margin-top: calc(var(--u) * 10); font-size: calc(var(--u) * 18); font-weight: 600; line-height: 1.2; }
+  .line, .wide { display: none; }
+  .partner .btn { display: block; background: none; color: #fff; overflow: visible; font-size: calc(var(--u) * 15); font-weight: 400; line-height: 1.35; }
+  .partner .btn::before { display: none; }
+
+  footer { flex-shrink: 0; width: calc(var(--u) * 350); margin: calc(var(--u) * 8) 0 calc(var(--u) * 16); padding: calc(var(--u) * 9) calc(var(--u) * 14); border-radius: calc(var(--u) * 24); background: rgba(6,14,60,.62); border: 1px solid rgba(255,255,255,.22); text-align: center; font-size: max(11px, calc(var(--u) * 11.5)); line-height: 1.4; letter-spacing: 0; }
+  footer p { display: inline; }
+
+  /* ---------- phone, after the competition ---------- */
+  .after .prize, .after .rules { display: none; }
+  .after .stage { height: calc(var(--u) * 764); }
+  .after h1 { top: calc(var(--u) * 30); font-size: calc(var(--u) * 48); }
+  .after .intro { top: calc(var(--u) * 85); font-size: calc(var(--u) * 17); }
+  .after .partner { display: block; left: calc(var(--u) * 20); top: calc(var(--u) * 136); width: calc(var(--u) * 350); height: calc(var(--u) * 304); overflow: hidden; border-radius: calc(var(--u) * 44); text-align: left; box-shadow: 0 26px 60px rgba(0,6,60,.45); animation: rise 1.1s .4s var(--ease) both; }
+  .after .festx { top: calc(var(--u) * 460); animation-delay: .55s; }
+  .after .partner .edge { display: block; inset: 0; }
+  .after .art { position: absolute; inset: 0; width: auto; height: auto; isolation: isolate; background: #12062e; }
+  .after .festx .art { background: #8a4a9c; }
+  .after .art::before { left: 0; top: auto; bottom: 0; width: 100%; height: 50%; z-index: 1; border-radius: 0; filter: none; background: linear-gradient(0deg, rgba(10,3,28,.86) 0%, rgba(10,3,28,.55) 45%, rgba(10,3,28,0) 100%); }
+  .after .festx .art::before { height: 40%; background: linear-gradient(0deg, rgba(6,26,52,.92) 0%, rgba(6,26,52,.66) 50%, rgba(6,26,52,0) 100%); }
+  .after .art img { display: none; }
+  .after .words { position: absolute; left: calc(var(--u) * 20); right: calc(var(--u) * 20); bottom: calc(var(--u) * 20); display: block; padding-right: calc(var(--u) * 150); }
+  .after .name { display: block; margin: 0; font-size: calc(var(--u) * 27); font-weight: 700; line-height: 1.08; letter-spacing: -.035em; white-space: nowrap; }
+  .after .line { display: block; margin-top: calc(var(--u) * 5); font-size: calc(var(--u) * 14); line-height: 1.35; }
+  .after .partner .btn { position: absolute; right: 0; bottom: 0; display: flex; height: calc(var(--u) * 46); padding: 0 calc(var(--u) * 19); border-radius: calc(var(--u) * 23); overflow: hidden; background: #fff; color: #1b0c4a; font-size: calc(var(--u) * 15); font-weight: 700; }
+  .after .partner .btn::before { display: block; }
+  .after .an { display: none; }
+  .after footer { margin: calc(var(--u) * 12) 0 calc(var(--u) * 20); padding: 0; background: none; border: 0; font-size: max(11px, calc(var(--u) * 12)); line-height: 1.45; }
+  .after .risk span { display: block; }
+
+  /* ---------- PC ---------- */
+  @media (min-width: 1000px) and (min-aspect-ratio: 11/10) {
+    .stage, .after .stage { width: calc(var(--u) * 1440); height: calc(var(--u) * 790); }
+    h1, .after h1 { left: calc(var(--u) * 80); top: calc(var(--u) * 44); font-size: calc(var(--u) * 84); letter-spacing: -.045em; }
+    .intro, .after .intro { left: calc(var(--u) * 84); top: calc(var(--u) * 138); font-size: calc(var(--u) * 22); }
+    .prize { left: calc(var(--u) * 80); top: calc(var(--u) * 204); width: calc(var(--u) * 824); height: calc(var(--u) * 572); border-radius: calc(var(--u) * 56); }
+    .prize .card { border-radius: calc(var(--u) * 56); }
+    .card .win { left: calc(var(--u) * 39); top: calc(var(--u) * 33); width: calc(var(--u) * 300); padding-bottom: calc(var(--u) * 8); font-size: calc(var(--u) * 80); line-height: .98; letter-spacing: -.05em; }
+    .card .worth { left: calc(var(--u) * 41); top: calc(var(--u) * 208); font-size: calc(var(--u) * 18); }
+    .card .money { left: calc(var(--u) * 39); top: calc(var(--u) * 230); font-size: calc(var(--u) * 50); line-height: 1.1; letter-spacing: -.045em; }
+    .card .free { left: calc(var(--u) * 41); top: calc(var(--u) * 294); width: auto; font-size: calc(var(--u) * 17); line-height: 1.4; white-space: nowrap; }
+    .card .lead { left: calc(var(--u) * 41); top: calc(var(--u) * 343); width: auto; font-size: calc(var(--u) * 17); white-space: nowrap; }
+    .card .count { left: calc(var(--u) * 39); top: calc(var(--u) * 373); bottom: auto; gap: calc(var(--u) * 8); }
+    .count > span { width: calc(var(--u) * 70); height: calc(var(--u) * 74); border-radius: calc(var(--u) * 20); }
+    .count b { font-size: calc(var(--u) * 32); }
+    .count small { font-size: max(11px, calc(var(--u) * 13)); }
+    .card .go { left: calc(var(--u) * 39); right: auto; bottom: calc(var(--u) * 33); width: calc(var(--u) * 304); height: calc(var(--u) * 62); border-radius: calc(var(--u) * 31); font-size: calc(var(--u) * 20); }
+    .watch { left: calc(var(--u) * 252); top: calc(var(--u) * -148); width: calc(var(--u) * 640); height: calc(var(--u) * 844); }
+    .watch .shade { left: calc(var(--u) * 156); top: calc(var(--u) * 182); width: calc(var(--u) * 327); height: calc(var(--u) * 507); border-radius: calc(var(--u) * 164); filter: blur(calc(var(--u) * 41)); }
+    .watch img { left: calc(var(--u) * 131); top: calc(var(--u) * 115); width: calc(var(--u) * 405); }
+    .hit { left: calc(var(--u) * 381); top: calc(var(--u) * 2); width: calc(var(--u) * 403); height: calc(var(--u) * 640); border-radius: calc(var(--u) * 164); }
+
+    .now .partner { left: calc(var(--u) * 932); top: calc(var(--u) * 204); width: calc(var(--u) * 428); height: calc(var(--u) * 272); flex-direction: row; gap: calc(var(--u) * 26); padding: 0 calc(var(--u) * 30); border-radius: calc(var(--u) * 48); text-align: left; background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.26); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 18px 40px rgba(0,0,0,.3); animation: rise 1.1s .6s var(--ease) both; }
+    .now .festx { top: calc(var(--u) * 504); animation-delay: .75s; }
+    .now .art { width: calc(var(--u) * 166); height: calc(var(--u) * 166); }
+    .now .art::before { border-radius: calc(var(--u) * 45); filter: blur(calc(var(--u) * 18)); }
+    .now .words { align-items: flex-start; }
+    .now .name { margin: 0; font-size: calc(var(--u) * 27); font-weight: 700; line-height: 1.12; letter-spacing: -.03em; }
+    .now .line { display: block; margin-top: calc(var(--u) * 8); font-size: max(13px, calc(var(--u) * 16)); line-height: 1.38; }
+    .wide { display: inline; }
+    .now .partner .btn { display: flex; height: calc(var(--u) * 46); margin-top: calc(var(--u) * 18); padding: 0 calc(var(--u) * 22); border-radius: calc(var(--u) * 23); background: #fff; color: #0b1c66; font-size: max(13px, calc(var(--u) * 16)); font-weight: 700; }
+
+    .after { --d: calc(var(--u) * 872); }
+    .after .partner { left: calc(var(--u) * 80); top: calc(var(--u) * 204); width: calc(var(--u) * 626); height: calc(var(--u) * 592); border-radius: calc(var(--u) * 56); }
+    .after .stage { height: calc(var(--u) * 796); }
+    .after .festx { left: calc(var(--u) * 734); }
+    .after .words { left: calc(var(--u) * 34); right: calc(var(--u) * 34); bottom: calc(var(--u) * 34); padding-right: calc(var(--u) * 200); }
+    .after .name { font-size: calc(var(--u) * 40); white-space: normal; }
+    .after .line { font-size: max(13px, calc(var(--u) * 18)); }
+    .after .festx .line { white-space: nowrap; }
+    .after .an { display: inline; }
+    .after .partner .btn { height: calc(var(--u) * 60); padding: 0 calc(var(--u) * 25); border-radius: calc(var(--u) * 30); font-size: calc(var(--u) * 18); }
+
+    footer, .after footer { position: relative; width: calc(var(--u) * 1440); height: calc(var(--u) * 86); margin: 0; padding: 0; background: none; border: 0; text-align: left; font-size: max(12px, calc(var(--u) * 13)); line-height: 1.5; }
+    footer p { position: absolute; top: calc(var(--u) * 10); display: block; }
+    .rules { left: calc(var(--u) * 84); width: calc(var(--u) * 400); }
+    .risk { left: calc(var(--u) * 936); width: calc(var(--u) * 424); }
+    .after .risk { left: 0; top: calc(var(--u) * 28); width: 100%; text-align: center; font-size: max(12px, calc(var(--u) * 14)); }
+    .after .risk span { display: inline; }
   }
 
-  /* Buttons */
-  .pill {
-    display: flex; align-items: center; justify-content: center; width: 100%; min-height: 40px; padding: 0 14px;
-    border-radius: 999px; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.4);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.6); font-weight: 700; font-size: 15px;
-  }
-  .pill-gold { background: linear-gradient(180deg, #FFE08A 0%, #F2BC3E 100%); border-color: rgba(255,255,255,0.55); box-shadow: inset 0 1px 0 rgba(255,255,255,0.8); color: #2A1A00; }
+  /* slower devices: same picture, less work */
+  .lite .glass, .lite.now .partner { -webkit-backdrop-filter: none; backdrop-filter: none; }
 
-  /* Rolex spotlight card */
-  .spot {
-    display: flex; flex-direction: column; gap: 16px; padding: 20px;
-    border-color: rgba(255,224,138,0.7);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 0 0 1px rgba(242,188,62,0.25), 0 14px 40px rgba(242,188,62,0.22), 0 14px 34px rgba(0,0,0,0.3);
-  }
-  .spot-top { display: flex; align-items: center; gap: 16px; }
-  .spot .icon { width: 72px; height: 72px; border-radius: 18px; }
-  .spot-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .badge { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #FFE08A; }
-  .spot .title { font-size: 20px; font-weight: 600; }
-  .spot .sub { font-size: 14px; color: rgba(255,255,255,0.75); }
-  .spot .pill { min-height: 46px; font-size: 16px; }
-
-  /* Two partner tiles: every part lines up across both tiles */
-  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .tile {
-    display: grid; grid-template-rows: auto 2.5em auto auto; justify-items: center; align-items: center;
-    row-gap: 8px; padding: 20px 14px 16px; text-align: center;
-  }
-  .tile .title { font-size: 16px; font-weight: 600; line-height: 1.25; }
-  .tile .sub { font-size: 13px; color: rgba(255,255,255,0.75); }
-  .tile .pill { margin-top: 6px; }
-
-  .note { margin: -6px 6px 0; text-align: center; font-size: 12.5px; line-height: 1.5; color: rgba(255,255,255,0.75); }
-
-  @media (max-width: 359px) {
-    .page { padding-left: 14px; padding-right: 14px; }
-    .duo { gap: 10px; }
-    .tile { padding: 18px 10px 14px; }
-    .tile .title { font-size: 15px; }
-  }
-
-  @keyframes drift { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(-36px,28px) scale(1.12); } 100% { transform: translate(0,0) scale(1); } }
-  @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(34px); } }
+  @keyframes pop { from { opacity: 0; transform: scale(.2); } }
+  @keyframes shine { 0%, 62% { transform: translateX(-130%) skewX(-20deg); } 88%, 100% { transform: translateX(330%) skewX(-20deg); } }
+  @keyframes sweep { to { transform: rotate(360deg); } }
+  @keyframes sheen { to { background-position: -220% 0; } }
+  @keyframes pulse { 50% { transform: scale(1.045); box-shadow: 0 0 0 7px rgba(255,255,255,.14), 0 10px 26px rgba(0,10,80,.35); } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  .unit { position: absolute; left: 0; top: 0; width: calc(var(--u) * 100); height: 0; visibility: hidden; }
+  .live .art img { opacity: 0; }
 </style>
 </head>
 <body>
+<div class="wall" aria-hidden="true"><canvas></canvas></div>
 <div class="page">
+  <!-- ===== Button links and the Rolex closing date are set in links.js. Edit them there, not here. ===== -->
+  <main class="stage">
+    <h1>Start here.</h1>
+    <p class="intro">My trading partners, all in one place.</p>
 
-  <!-- Background: drifting dusk glows, sunset horizon and palm trees -->
-  <div class="glow glow-pink" aria-hidden="true"></div>
-  <div class="glow glow-orange" aria-hidden="true"></div>
-  <div class="glow glow-blue" aria-hidden="true"></div>
-  <div class="horizon" aria-hidden="true"></div>
-  <img class="palm palm-far-l" src="assets/palm-far-1.webp" alt="" aria-hidden="true">
-  <img class="palm palm-far-r" src="assets/palm-far-2.webp" alt="" aria-hidden="true">
-  <img class="palm palm-near-l" src="assets/palm-left.webp" alt="" aria-hidden="true">
-  <img class="palm palm-near-r" src="assets/palm-right.webp" alt="" aria-hidden="true">
-
-  <main>
-    <div class="intro">
-      <h1>Start here.</h1>
-      <p>My trading partners, all in one place.</p>
-    </div>
-
-    <!-- ===== Button links are set in links.js — edit them there, not here ===== -->
-
-    <!-- Rolex competition (featured) -->
-    <a class="spot glass" href="https://www.blackcrownmarkets.com/win-a-rolex?code=RXWVET" rel="sponsored noopener" data-link="rolex">
-      <span class="spot-top">
-        <span class="float"><span class="icon icon-gold" aria-hidden="true"><span class="fill"></span><img src="assets/rolex-datejust.webp" alt="" style="width: 66px; height: 66px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.35))"><span class="gloss"></span><span class="shine"></span></span></span>
-        <span class="spot-text"><span class="badge">Competition</span><span class="title">Win a Rolex</span><span class="sub">By Black Crown Markets</span></span>
+    <!-- Rolex competition: this whole block goes away by itself when entries close -->
+    <a class="prize" href="https://www.blackcrownmarkets.com/win-a-rolex?code=RXWVET" rel="sponsored noopener" data-link="rolex">
+      <span class="card glass">
+        <span class="edge" aria-hidden="true"><i></i></span>
+        <span class="win">Win a Rolex</span>
+        <span class="worth">Worth up to</span> <span class="money">R250,000</span>
+        <span class="free">No deposit or trade needed to enter</span>
+        <span class="lead">Entries close in</span>
+        <span class="count"><span><b>0</b> <small>days</small></span> <span><b>00</b> <small>hours</small></span> <span><b>00</b> <small>mins</small></span> <span><b>00</b> <small>secs</small></span></span>
+        <span class="go btn"><span>Enter now</span></span>
       </span>
-      <span class="pill pill-gold">Enter now</span>
+      <span class="watch" aria-hidden="true"><span class="shade"></span><img alt="" data-src="assets/watch-still.webp"><canvas></canvas></span>
+      <span class="hit"></span>
     </a>
 
-    <div class="duo">
-      <!-- Black Crown Markets -->
-      <a class="tile glass" href="https://www.blackcrownmarkets.com/" rel="sponsored noopener" data-link="blackCrown">
-        <span class="float"><span class="icon icon-purple" aria-hidden="true"><span class="fill"></span><img src="assets/black-crown.svg" alt="" style="width: 38px; height: auto"><span class="gloss"></span><span class="shine"></span></span></span>
-        <span class="title">Black Crown Markets</span>
-        <span class="sub">Open an account</span>
-        <span class="pill">Open</span>
-      </a>
+    <!-- Black Crown Markets -->
+    <a class="partner crown" href="https://register.blackcrownmarkets.com/register?ibid=639373" rel="sponsored noopener" data-link="blackCrown">
+      <span class="art" aria-hidden="true"><img src="assets/black-crown-icon.webp" alt=""><canvas></canvas></span>
+      <span class="edge" aria-hidden="true"><i></i></span>
+      <span class="words"><span class="name">Black Crown<span class="wide"> Markets</span></span> <span class="line">FSCA regulated<br>FSP No. 54549</span> <span class="btn"><span>Open <span class="an">an </span>account</span></span></span>
+    </a>
 
-      <!-- FestX -->
-      <a class="tile glass" href="https://www.tradewithfestx.com/" rel="sponsored noopener" data-link="festx">
-        <span class="float"><span class="icon" aria-hidden="true"><img class="cover" src="assets/festx.png" alt=""><span class="gloss"></span><span class="shine"></span></span></span>
-        <span class="title">FestX</span>
-        <span class="sub">Start trading</span>
-        <span class="pill">Trade</span>
-      </a>
-    </div>
-
-    <p class="note">Affiliate links. Trading involves risk. Nothing here is financial advice.</p>
+    <!-- FestX -->
+    <a class="partner festx" href="https://www.tradewithfestx.com/app/account/sign-up?ref=jas639373" rel="sponsored noopener" data-link="festx">
+      <span class="art" aria-hidden="true"><img src="assets/festx-icon.webp" alt=""><canvas></canvas></span>
+      <span class="edge" aria-hidden="true"><i></i></span>
+      <span class="words"><span class="name">FestX</span> <span class="line">Courses, live charts and backtesting tools</span> <span class="btn"><span>Start trading</span></span></span>
+    </a>
   </main>
+
+  <footer>
+    <p class="rules">18+. Competition terms apply. Watch shown for illustration; the prize may differ. Rolex does not sponsor this competition.</p>
+    <p class="risk"><span>Affiliate links. Trading involves risk.</span> <span>Nothing here is financial advice.</span></p>
+  </footer>
 </div>
-<script src="links.js"></script>
+<span class="unit" aria-hidden="true"></span>
+<script src="assets/page.js?v=1"></script>
 </body>
 </html>
